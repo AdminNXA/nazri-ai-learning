@@ -1,30 +1,54 @@
-# NAZRIX AI LEARNING
+# NAZRIX AI LEARNING — Starter Package
 
-A mobile-friendly prototype for a Malaysia-focused KSSR/KSSM learning platform.
+This package is a working starter for the Malaysia KSSR/KSSM learning portal.
 
-## Current prototype
-- Dashboard and subject catalogue starter
-- BM / English interface choices
-- AI Tutor placeholder (not connected to a live AI model)
-- Leaderboard interface with monthly, quarterly and yearly tabs (demo data only)
-- Campaign and tournament cards
-- Demo learner profile form
-- Supabase starter schema for profiles, subjects, questions, learning activity, competitions and badges
+## Included
+- `index.html` — responsive bilingual-ready interface
+- `src/styles.css` — visual styling
+- `src/app.js` — demo learning UI and Supabase email/password sign-up/login
+- `supabase/schema.sql` — profile table, row-level security and new-user profile trigger
 
-## Run locally
-Open `index.html` in a browser, or deploy the repository to Vercel.
+## Important current limitations
+This is **not a production-ready education platform** yet.
+- AI Tutor is a preview only; no AI provider is connected.
+- Subject tiles are illustrative. They are not a complete DSKP-verified curriculum or question bank.
+- Leaderboard and XP are sample display only. No score submission, anti-cheat or real ranking is implemented.
+- Guardian email is collected for a student account and consent status is marked `pending`; guardian verification and approval are not implemented.
+- Teacher/admin role management, parent-child linking, assessments, tournaments, analytics and moderation are not implemented.
+- Before onboarding real minors, complete privacy/PDPA review, guardian consent, data retention/deletion, access controls and security testing.
 
-## Deploy with Vercel
-1. Push the project files to GitHub.
-2. Sign in to Vercel using GitHub.
-3. Import `nazrix-ai-learning`.
-4. Keep the framework preset as Other.
-5. Deploy.
+## Supabase setup
+1. Open your Supabase project.
+2. Go to **SQL Editor** and run the complete contents of `supabase/schema.sql`.
+3. Confirm the `profiles` table exists under **Table Editor**.
+4. In **Authentication → URL Configuration**, set your production Site URL to the Vercel URL. Add the Vercel URL to Redirect URLs.
+5. In **Authentication → Providers → Email**, choose whether email confirmation is required. It is recommended for real accounts.
+6. The project URL and publishable key are currently configured in `src/app.js`. The publishable key is intended for browser use with correct RLS. Never put a `service_role` or secret key in frontend code.
 
-## Supabase
-Create a Supabase project, then run `supabase/schema.sql` in SQL Editor. The current frontend is not yet connected to Supabase Auth or database.
+## GitHub deployment
+Upload/replace these files in the root of your existing repository:
+- `index.html`
+- `README.md`
+- `src/app.js`
+- `src/styles.css`
+- `supabase/schema.sql`
 
-## Important
-This is a foundation prototype, not a production-ready education service. Do not enter real student information. Add secure authentication, parent/guardian consent, role-based access, data retention controls and security testing before public use. The AI Tutor is a placeholder until a secure server-side AI integration is implemented. The demo leaderboard uses sample names and points.
+Keep the folder names exactly as shown. Vercel should redeploy automatically after the GitHub commit.
 
-The 1,000-question-per-subject-per-grade target is a content goal. Questions must be authored/reviewed against the applicable KPM DSKP before being represented as curriculum-aligned.
+## Test checklist
+- Open the deployed site over HTTPS.
+- Confirm status says `Supabase ready`.
+- Register a test account using an email address you can access.
+- If email confirmation is enabled, confirm the email before logging in.
+- In Supabase Table Editor, check that one profile row exists for the test user.
+- Log in, refresh, and confirm the session remains.
+- Test sign out.
+- Test a parent account and a student account using test data only.
+
+## Safe next development phases
+1. Secure AI Tutor backend (server-side secret storage, rate limits, moderation and logging minimisation).
+2. Guardian consent and parent-child linking.
+3. Teacher/admin provisioning and role-based dashboards.
+4. DSKP-mapped curriculum and teacher-reviewed question bank.
+5. Assessments, XP ledger, anti-cheat and ranked leaderboards.
+6. Privacy, accessibility, security and load testing.

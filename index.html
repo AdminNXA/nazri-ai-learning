@@ -1,1 +1,128 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="NAZRIX AI LEARNING — platform pembelajaran KSSR dan KSSM Malaysia.">
+  <title>NAZRIX AI LEARNING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NAZRIX <b>AI LEARNING</b><small>THINK. LEARN. EXCEL.</small></span></a>
+    <div class="top-actions">
+      <span id="connection-status" class="status-pill"><i></i> Connecting</span>
+      <button id="auth-open" class="btn btn-outline">Log masuk</button>
+      <button id="signout" class="btn btn-outline hidden">Log keluar</button>
+    </div>
+  </header>
 
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MALAYSIA • KSSR & KSSM</div>
+        <h1>Belajar lebih bijak.<br><span>Melangkah lebih jauh.</span></h1>
+        <p>Platform pembelajaran pintar untuk murid sekolah rendah dan menengah — dibina untuk perjalanan akademik Malaysia.</p>
+        <div class="hero-actions">
+          <button id="hero-register" class="btn btn-primary">Mulakan sekarang <span>↗</span></button>
+          <a href="#learning" class="text-link">Terokai pembelajaran ↓</a>
+        </div>
+        <div class="hero-proof"><span class="proof-dot"></span> Direka untuk Darjah 1 hingga Tingkatan 5</div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core-card">
+          <div class="core-icon">✦</div><div class="core-label">YOUR LEARNING<br>UNIVERSE</div>
+          <div class="core-bottom"><span>01</span><span>NAZRIX AI</span></div>
+        </div>
+        <div class="float-card float-top"><span class="float-icon">✧</span><span><b>AI Tutor</b><small>Belajar langkah demi langkah</small></span></div>
+        <div class="float-card float-bottom"><span class="float-icon">↗</span><span><b>Progress</b><small>Setiap usaha dikira</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat"><strong>15</strong><span>Tahun persekolahan</span></div>
+      <div class="stat"><strong>2</strong><span>Bahasa pembelajaran</span></div>
+      <div class="stat"><strong>KSSR</strong><span>Sekolah rendah</span></div>
+      <div class="stat"><strong>KSSM</strong><span>Sekolah menengah</span></div>
+    </section>
+
+    <section id="learning" class="section">
+      <div class="section-heading"><div><div class="eyebrow">LEARNING HUB</div><h2>Pilih ruang pembelajaran</h2></div><span class="section-note">Kandungan contoh • pembangunan berperingkat</span></div>
+      <div class="learning-grid">
+        <article class="feature-card tutor-card">
+          <div class="feature-top"><span class="feature-icon">✦</span><span class="tag tag-live">AI EXPERIENCE</span></div>
+          <h3>AI Tutor</h3><p>Tanya soalan dan dapatkan penerangan yang tersusun mengikut tahap pembelajaran.</p>
+          <label for="tutor-language">Bahasa</label>
+          <select id="tutor-language"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
+          <label for="tutor-level">Tahap</label>
+          <select id="tutor-level"><option>Darjah 1</option><option>Darjah 2</option><option>Darjah 3</option><option>Darjah 4</option><option>Darjah 5</option><option>Darjah 6</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select>
+          <label for="tutor-subject">Subjek</label><select id="tutor-subject"></select>
+          <textarea id="tutor-question" rows="3" placeholder="Contoh: Terangkan pecahan dengan cara mudah..."></textarea>
+          <button id="ask-tutor" class="btn btn-primary btn-full">Tanya AI Tutor <span>↗</span></button>
+          <div id="tutor-answer" class="answer-box" aria-live="polite">AI Tutor akan diaktifkan selepas backend AI disambungkan. Buat masa ini, ini ialah pratonton pengalaman.</div>
+        </article>
+        <article class="feature-card subjects-card">
+          <div class="feature-top"><span class="feature-icon">▦</span><span class="tag">KSSR / KSSM</span></div>
+          <h3>Subjek pembelajaran</h3><p>Ruang subjek merentas sekolah rendah dan menengah.</p>
+          <div id="subject-grid" class="subject-grid"></div>
+        </article>
+        <article class="feature-card progress-card">
+          <div class="feature-top"><span class="feature-icon">◈</span><span class="tag">COMING IN PHASE 2</span></div>
+          <h3>Progress & ganjaran</h3><p>Jejak XP, streak, lencana dan pencapaian pembelajaran.</p>
+          <div class="progress-demo"><div class="progress-ring"><b>0</b><small>XP</small></div><div><b>Permulaan baharu</b><small>Lengkapkan latihan untuk mengumpul XP.</small></div></div>
+          <div class="progress-line"><span></span></div><div class="progress-caption"><span>Progress pembelajaran</span><span>0%</span></div>
+        </article>
+        <article class="feature-card ranking-card">
+          <div class="feature-top"><span class="feature-icon">♛</span><span class="tag">DEMO DATA</span></div>
+          <h3>Leaderboard</h3><p>Paparan contoh kedudukan komuniti pembelajaran.</p>
+          <div id="ranking-list" class="ranking-list"></div>
+          <small class="muted">Kedudukan sebenar memerlukan rekod XP yang disahkan di server.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="account-strip">
+      <div><div class="eyebrow">YOUR ACCOUNT</div><h2 id="welcome">Sediakan ruang pembelajaran anda</h2><p id="profile-summary">Daftar akaun untuk menyediakan profil pelajar atau ibu bapa.</p></div>
+      <button id="profile-open" class="btn btn-outline">Profil saya</button>
+    </section>
+    <footer><span>© 2026 NAZRIX AI LEARNING</span><span>Built for Malaysia • KSSR / KSSM</span></footer>
+  </main>
+
+  <dialog id="auth-dialog" class="modal">
+    <form id="auth-form" class="modal-card">
+      <button type="button" class="modal-close" data-close="auth-dialog">×</button>
+      <div class="eyebrow">NAZRIX ACCOUNT</div><h2 id="auth-title">Cipta akaun</h2><p id="auth-intro">Mulakan perjalanan pembelajaran anda.</p>
+      <div id="signup-fields">
+        <label for="full-name">Nama penuh</label><input id="full-name" autocomplete="name" required maxlength="100" placeholder="Nama pelajar / penjaga">
+        <label for="phone">Nombor telefon</label><input id="phone" type="tel" autocomplete="tel" placeholder="Contoh: 0123456789">
+        <label for="account-type">Jenis akaun</label><select id="account-type"><option value="student">Pelajar</option><option value="parent">Ibu bapa / penjaga</option></select>
+        <label for="state">Negeri</label><select id="state"><option value="">Pilih negeri</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Wilayah Persekutuan Kuala Lumpur</option><option>Wilayah Persekutuan Labuan</option><option>Wilayah Persekutuan Putrajaya</option></select>
+        <label for="ppd">PPD</label><input id="ppd" placeholder="Pejabat Pendidikan Daerah">
+        <label for="school-name">Nama sekolah</label><input id="school-name" placeholder="Nama sekolah">
+        <label for="school-level">Tahun / tingkatan</label><select id="school-level"><option value="">Pilih tahap</option><option>Darjah 1</option><option>Darjah 2</option><option>Darjah 3</option><option>Darjah 4</option><option>Darjah 5</option><option>Darjah 6</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option><option>Ibu bapa / penjaga</option></select>
+        <label for="preferred-language">Bahasa pilihan</label><select id="preferred-language"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
+        <label for="guardian-email">Emel ibu bapa / penjaga (untuk akaun pelajar)</label><input id="guardian-email" type="email" placeholder="guardian@email.com">
+        <p class="consent-note">Pendaftaran pelajar bawah 18 tahun memerlukan persetujuan ibu bapa/penjaga. Status persetujuan akan direkodkan sebagai menunggu; pengesahan penjaga sebenar belum dibina. Jangan gunakan akaun ini untuk mengumpul data sebenar kanak-kanak sebelum aliran persetujuan dan perlindungan data dilengkapkan.</p>
+      </div>
+      <label for="email">Emel</label><input id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
+      <label for="password">Kata laluan</label><input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimum 8 aksara">
+      <button id="auth-submit" class="btn btn-primary btn-full" type="submit">Daftar akaun</button>
+      <button id="auth-toggle" class="switch-mode" type="button">Sudah ada akaun? Log masuk</button>
+      <p id="auth-message" class="form-message" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="profile-dialog" class="modal">
+    <div class="modal-card"><button type="button" class="modal-close" data-close="profile-dialog">×</button><div class="eyebrow">PROFILE</div><h2>Profil akaun</h2><div id="profile-details" class="profile-details">Log masuk untuk melihat profil.</div><button type="button" class="btn btn-outline btn-full" data-close="profile-dialog">Tutup</button></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

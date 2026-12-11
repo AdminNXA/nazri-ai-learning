@@ -1,114 +1,79 @@
--- NAZRIX AI LEARNING — migration-safe profile schema
--- Safe to run on an existing project with an older public.profiles table.
--- Existing rows are preserved. Do NOT drop the profiles table.
+-- NAZRIX AI LEARNING MVP schema
+-- Run in Supabase SQL Editor. Enable email confirmation in Auth settings for production.
+create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
-  full_name text not null default '',
-  phone text,
-  account_type text not null default 'student',
+  full_name text,
+  role text not null default 'student' check (role in ('student','parent','teacher','admin')),
+  school_level text check (school_level in ('primary','secondary')),
+  school_year int check (school_year between 1 and 6),
+  preferred_language text not null default 'ms' check (preferred_language in ('ms','en')),
   state text,
-  ppd text,
   school_name text,
-  school_level text,
-  preferred_language text not null default 'ms',
-  guardian_email text,
-  guardian_consent_status text not null default 'not_provided',
+  xp int not null default 0 check (xp >= 0),
+  guardian_user_id uuid references public.profiles(id) on delete set null,
+  guardian_consent_status text not null default 'pending' check (guardian_consent_status in ('pending','approved','rejected','not_required')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
-alter table public.profiles
-  add column if not exists full_name text not null default '',
-  add column if not exists phone text,
-  add column if not exists account_type text not null default 'student',
-  add column if not exists state text,
-  add column if not exists ppd text,
-  add column if not exists school_name text,
-  add column if not exists school_level text,
-  add column if not exists preferred_language text not null default 'ms',
-  add column if not exists guardian_email text,
-  add column if not exists guardian_consent_status text not null default 'not_provided',
-  add column if not exists created_at timestamptz not null default now(),
-  add column if not exists updated_at timestamptz not null default now();
+create table if not exists public.practice_attempts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  subject text not null,
+  question_text text not null,
+  answer_text text,
+  is_correct boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.ai_usage (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  feature text not null default 'tutor',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists practice_attempts_user_created_idx on public.practice_attempts(user_id, created_at desc);
+create index if not exists ai_usage_user_created_idx on public.ai_usage(user_id, created_at desc);
 
 alter table public.profiles enable row level security;
+alter table public.practice_attempts enable row level security;
+alter table public.ai_usage enable row level security;
 
-drop policy if exists "Users can read own profile" on public.profiles;
-create policy "Users can read own profile"
-  on public.profiles for select to authenticated
-  using (auth.uid() = id);
+-- Users can read/update their own profile. Admin role must be assigned securely by a trusted operator.
+create policy "profiles_select_own" on public.profiles for select to authenticated using (auth.uid() = id);
+create policy "profiles_insert_own" on public.profiles for insert to authenticated with check (auth.uid() = id and role <> 'admin');
+create policy "profiles_update_own" on public.profiles for update to authenticated using (auth.uid() = id) with check (auth.uid() = id and role <> 'admin');
 
-drop policy if exists "Users can update own profile" on public.profiles;
-create policy "Users can update own profile"
-  on public.profiles for update to authenticated
-  using (auth.uid() = id)
-  with check (auth.uid() = id);
+create policy "attempts_select_own" on public.practice_attempts for select to authenticated using (auth.uid() = user_id);
+create policy "attempts_insert_own" on public.practice_attempts for insert to authenticated with check (auth.uid() = user_id);
+create policy "usage_select_own" on public.ai_usage for select to authenticated using (auth.uid() = user_id);
+create policy "usage_insert_own" on public.ai_usage for insert to authenticated with check (auth.uid() = user_id);
 
-revoke all on public.profiles from anon, authenticated;
-grant select on public.profiles to authenticated;
-grant update (full_name, phone, state, ppd, school_name, school_level,
-              preferred_language, guardian_email) on public.profiles to authenticated;
-
-create or replace function public.set_profile_updated_at()
-returns trigger language plpgsql as $$
-begin
-  new.updated_at = now();
-  return new;
-end;
-$$;
-
-drop trigger if exists profiles_updated_at on public.profiles;
-create trigger profiles_updated_at
-before update on public.profiles
-for each row execute function public.set_profile_updated_at();
-
-create or replace function public.handle_new_auth_user()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
+-- Create a profile row after signup. New minor accounts remain pending until guardian verification workflow is implemented.
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public
 as $$
-declare
-  meta jsonb;
-  requested_role text;
 begin
-  meta := coalesce(new.raw_user_meta_data, '{}'::jsonb);
-  requested_role := coalesce(meta ->> 'account_type', 'student');
-
-  if requested_role not in ('student', 'parent') then
-    requested_role := 'student';
-  end if;
-
-  insert into public.profiles (
-    id, full_name, phone, account_type, state, ppd, school_name,
-    school_level, preferred_language, guardian_email, guardian_consent_status
-  ) values (
-    new.id,
-    coalesce(meta ->> 'full_name', ''),
-    nullif(meta ->> 'phone', ''),
-    requested_role,
-    nullif(meta ->> 'state', ''),
-    nullif(meta ->> 'ppd', ''),
-    nullif(meta ->> 'school_name', ''),
-    nullif(meta ->> 'school_level', ''),
-    case when meta ->> 'preferred_language' in ('ms','en')
-      then meta ->> 'preferred_language' else 'ms' end,
-    nullif(meta ->> 'guardian_email', ''),
-    case when requested_role = 'student' then 'pending' else 'not_provided' end
-  )
+  insert into public.profiles (id, role, guardian_consent_status)
+  values (new.id, 'student', 'pending')
   on conflict (id) do nothing;
-
   return new;
 end;
 $$;
 
 drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
-after insert on auth.users
-for each row execute procedure public.handle_new_auth_user();
+create trigger on_auth_user_created after insert on auth.users
+for each row execute procedure public.handle_new_user();
 
--- Starter limitations:
--- Guardian verification, parent-child linking, PDPA processes and production
--- security review are not implemented. Do not onboard real minors yet.
--- Never expose a Supabase service_role/secret key in browser code.
+create or replace function public.set_updated_at()
+returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end; $$;
+drop trigger if exists profiles_updated_at on public.profiles;
+create trigger profiles_updated_at before update on public.profiles
+for each row execute procedure public.set_updated_at();
+
+-- IMPORTANT: This starter schema is not yet a complete parent/child consent or school tenancy model.
+-- Do not onboard real minors or institutional customers until those workflows and policies are implemented and security-reviewed.

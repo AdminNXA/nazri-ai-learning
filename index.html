@@ -2,127 +2,194 @@
 <html lang="ms">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081426">
-  <meta name="description" content="NAZRIX AI LEARNING — platform pembelajaran KSSR dan KSSM Malaysia.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="NAZRIX AI LEARNING — pembelajaran pintar KSSR dan KSSM Malaysia.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <title>NAZRIX AI LEARNING</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css">
+  <style>
+    :root{--bg:#0b1020;--panel:#121b30;--panel2:#17233c;--line:#263653;--text:#edf3ff;--muted:#9cabc5;--blue:#6d8dff;--cyan:#4ed6d0;--purple:#a78bfa;--green:#51d6a2;--danger:#ff7c91;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#253a68 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;color:#071124;letter-spacing:-1px}.brand h1{font-size:17px;margin:0;letter-spacing:.4px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;background:#101a2d}
+    .layout{display:grid;grid-template-columns:240px 1fr;gap:18px}.side,.panel,.card{background:linear-gradient(180deg,rgba(23,35,60,.96),rgba(16,26,45,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 45px #0002}.side{padding:14px;height:max-content;position:sticky;top:12px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:12px;text-align:left}.nav button.active,.nav button:hover{background:#263858;color:white}.side-note{border-top:1px solid var(--line);margin-top:14px;padding:13px 8px 4px;color:var(--muted);font-size:12px}
+    .main{min-width:0}.hero{padding:24px;border-radius:22px;background:linear-gradient(120deg,#253b72,#25305c 55%,#153f52);border:1px solid #536caa;margin-bottom:17px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:28px;top:0;font-size:115px;color:#ffffff14}.eyebrow{color:#b8d8ff;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:700}.hero h2{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:8px 0}.hero p{color:#d4e2ff;max-width:620px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:17px}.metric{font-size:27px;font-weight:800;letter-spacing:-1px}.muted{color:var(--muted)}.small{font-size:12px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px}.section-title h3{margin:0;font-size:17px}.subject{min-height:140px}.subject .emoji{font-size:26px}.subject h4{margin:7px 0 3px}.subject p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;color:#071124;background:linear-gradient(100deg,#8ca3ff,#54d9d0)}.btn.secondary{background:#263858;color:var(--text);border:1px solid #3a4d70}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;background:#0d1628;border:1px solid #314363;color:var(--text);padding:12px;border-radius:11px;outline:none}.field textarea{min-height:110px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.notice{padding:12px 14px;border-radius:12px;background:#152b3d;border:1px solid #28556b;color:#c7eff4;font-size:13px;margin:12px 0}.warning{background:#332719;border-color:#71552c;color:#ffe2ac}.hidden{display:none!important}.auth{max-width:480px;margin:7vh auto;padding:24px}.auth h2{margin:0 0 5px}.chat{display:flex;flex-direction:column;gap:12px}.messages{min-height:280px;max-height:52vh;overflow:auto;padding:12px;background:#0d1628;border:1px solid var(--line);border-radius:14px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap}.bubble.user{margin-left:auto;background:#304878}.bubble.ai{background:#1a2943;border:1px solid #304361}.chat-input{display:flex;gap:8px}.chat-input textarea{flex:1;min-height:48px;max-height:120px;background:#0d1628;border:1px solid #314363;color:white;border-radius:12px;padding:12px}.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:13px;background:#111d32}.footer{color:#74839e;text-align:center;font-size:11px;padding:24px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eff6ff;color:#10182b;padding:10px 16px;border-radius:999px;box-shadow:0 8px 30px #0007;z-index:20}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(4,1fr)}.nav button{text-align:center;padding:9px 4px;font-size:12px}.side-note{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.shell{padding:12px}.top{align-items:flex-start}.top-actions{flex-direction:column;align-items:flex-end}.grid{grid-template-columns:1fr 1fr}.hero{padding:19px}.hero:after{right:8px;font-size:80px}.nav{grid-template-columns:repeat(4,1fr)}.card{padding:14px}}
+  </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">N</span><span>NAZRIX <b>AI LEARNING</b><small>THINK. LEARN. EXCEL.</small></span></a>
-    <div class="top-actions">
-      <span id="connection-status" class="status-pill"><i></i> Connecting</span>
-      <button id="auth-open" class="btn btn-outline">Log masuk</button>
-      <button id="signout" class="btn btn-outline hidden">Log keluar</button>
-    </div>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">N</div><div><h1>NAZRIX AI LEARNING</h1><small>Learn Smarter. Achieve Further.</small></div></div>
+    <div class="top-actions"><span class="pill" id="userBadge">Malaysia · KSSR / KSSM</span><button class="btn ghost hidden" id="logoutBtn">Log out</button></div>
   </header>
 
-  <main class="shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> MALAYSIA • KSSR & KSSM</div>
-        <h1>Belajar lebih bijak.<br><span>Melangkah lebih jauh.</span></h1>
-        <p>Platform pembelajaran pintar untuk murid sekolah rendah dan menengah — dibina untuk perjalanan akademik Malaysia.</p>
-        <div class="hero-actions">
-          <button id="hero-register" class="btn btn-primary">Mulakan sekarang <span>↗</span></button>
-          <a href="#learning" class="text-link">Terokai pembelajaran ↓</a>
-        </div>
-        <div class="hero-proof"><span class="proof-dot"></span> Direka untuk Darjah 1 hingga Tingkatan 5</div>
-      </div>
-      <div class="hero-visual">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core-card">
-          <div class="core-icon">✦</div><div class="core-label">YOUR LEARNING<br>UNIVERSE</div>
-          <div class="core-bottom"><span>01</span><span>NAZRIX AI</span></div>
-        </div>
-        <div class="float-card float-top"><span class="float-icon">✧</span><span><b>AI Tutor</b><small>Belajar langkah demi langkah</small></span></div>
-        <div class="float-card float-bottom"><span class="float-icon">↗</span><span><b>Progress</b><small>Setiap usaha dikira</small></span></div>
-      </div>
-    </section>
+  <section id="authView" class="panel auth">
+    <div class="eyebrow">Your learning journey starts here</div>
+    <h2>Welcome to NAZRIX</h2><p class="muted">Log masuk atau daftar akaun pelajar, penjaga dan pendidik.</p>
+    <div class="notice warning">Untuk pengguna bawah 18 tahun, pendaftaran dan persetujuan penjaga mesti diuruskan oleh ibu bapa / penjaga. Jangan masukkan maklumat sensitif dalam ruang AI.</div>
+    <div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+    <div class="field"><label>Password (minimum 8 characters)</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div class="row"><button class="btn" id="signInBtn">Log in</button><button class="btn secondary" id="signUpBtn">Create account</button></div>
+    <p class="muted small" id="authMsg"></p>
+  </section>
 
-    <section class="stats-grid">
-      <div class="stat"><strong>15</strong><span>Tahun persekolahan</span></div>
-      <div class="stat"><strong>2</strong><span>Bahasa pembelajaran</span></div>
-      <div class="stat"><strong>KSSR</strong><span>Sekolah rendah</span></div>
-      <div class="stat"><strong>KSSM</strong><span>Sekolah menengah</span></div>
-    </section>
+  <section id="appView" class="hidden">
+    <div class="layout">
+      <aside class="side">
+        <nav class="nav">
+          <button class="active" data-page="home">⌂ Home</button>
+          <button data-page="tutor">✦ AI Tutor</button>
+          <button data-page="practice">▤ Practice</button>
+          <button data-page="profile">◎ Profile</button>
+        </nav>
+        <div class="side-note">KSSR + KSSM · Malaysia<br>BM / English · Darjah 1–6 · Tingkatan 1–5</div>
+      </aside>
+      <main class="main">
+        <section id="page-home">
+          <div class="hero"><div class="eyebrow">Personal learning companion</div><h2>Belajar lebih bijak.<br>Capai potensi anda.</h2><p>Belajar mengikut tahap, subjek dan bahasa pilihan. Tanya AI Tutor, buat latihan dan pantau kemajuan.</p><button class="btn" data-goto="tutor">Start learning →</button></div>
+          <div class="grid">
+            <div class="card"><div class="muted small">Learning level</div><div class="metric" id="levelMetric">—</div><div class="muted small">Your current class</div></div>
+            <div class="card"><div class="muted small">XP points</div><div class="metric" id="xpMetric">0</div><div class="muted small">Keep learning every day</div></div>
+            <div class="card"><div class="muted small">Practice completed</div><div class="metric" id="attemptMetric">0</div><div class="muted small">Recorded in your profile</div></div>
+          </div>
+          <div class="section-title"><h3>Explore subjects</h3><span class="muted small">KSSR / KSSM</span></div>
+          <div class="grid">
+            <div class="card subject"><div class="emoji">➗</div><h4>Mathematics</h4><p>Numbers, algebra, geometry and problem solving.</p></div>
+            <div class="card subject"><div class="emoji">🔬</div><h4>Science</h4><p>Explore scientific concepts and reasoning.</p></div>
+            <div class="card subject"><div class="emoji">📖</div><h4>Bahasa Melayu</h4><p>Tatabahasa, pemahaman dan penulisan.</p></div>
+            <div class="card subject"><div class="emoji">🌐</div><h4>English</h4><p>Grammar, reading and writing skills.</p></div>
+            <div class="card subject"><div class="emoji">🌏</div><h4>Sejarah</h4><p>Sejarah Malaysia and historical thinking.</p></div>
+            <div class="card subject"><div class="emoji">🧭</div><h4>Geografi</h4><p>People, places and the environment.</p></div>
+          </div>
+        </section>
 
-    <section id="learning" class="section">
-      <div class="section-heading"><div><div class="eyebrow">LEARNING HUB</div><h2>Pilih ruang pembelajaran</h2></div><span class="section-note">Kandungan contoh • pembangunan berperingkat</span></div>
-      <div class="learning-grid">
-        <article class="feature-card tutor-card">
-          <div class="feature-top"><span class="feature-icon">✦</span><span class="tag tag-live">AI EXPERIENCE</span></div>
-          <h3>AI Tutor</h3><p>Tanya soalan dan dapatkan penerangan yang tersusun mengikut tahap pembelajaran.</p>
-          <label for="tutor-language">Bahasa</label>
-          <select id="tutor-language"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
-          <label for="tutor-level">Tahap</label>
-          <select id="tutor-level"><option>Darjah 1</option><option>Darjah 2</option><option>Darjah 3</option><option>Darjah 4</option><option>Darjah 5</option><option>Darjah 6</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select>
-          <label for="tutor-subject">Subjek</label><select id="tutor-subject"></select>
-          <textarea id="tutor-question" rows="3" placeholder="Contoh: Terangkan pecahan dengan cara mudah..."></textarea>
-          <button id="ask-tutor" class="btn btn-primary btn-full">Tanya AI Tutor <span>↗</span></button>
-          <div id="tutor-answer" class="answer-box" aria-live="polite">AI Tutor akan diaktifkan selepas backend AI disambungkan. Buat masa ini, ini ialah pratonton pengalaman.</div>
-        </article>
-        <article class="feature-card subjects-card">
-          <div class="feature-top"><span class="feature-icon">▦</span><span class="tag">KSSR / KSSM</span></div>
-          <h3>Subjek pembelajaran</h3><p>Ruang subjek merentas sekolah rendah dan menengah.</p>
-          <div id="subject-grid" class="subject-grid"></div>
-        </article>
-        <article class="feature-card progress-card">
-          <div class="feature-top"><span class="feature-icon">◈</span><span class="tag">COMING IN PHASE 2</span></div>
-          <h3>Progress & ganjaran</h3><p>Jejak XP, streak, lencana dan pencapaian pembelajaran.</p>
-          <div class="progress-demo"><div class="progress-ring"><b>0</b><small>XP</small></div><div><b>Permulaan baharu</b><small>Lengkapkan latihan untuk mengumpul XP.</small></div></div>
-          <div class="progress-line"><span></span></div><div class="progress-caption"><span>Progress pembelajaran</span><span>0%</span></div>
-        </article>
-        <article class="feature-card ranking-card">
-          <div class="feature-top"><span class="feature-icon">♛</span><span class="tag">DEMO DATA</span></div>
-          <h3>Leaderboard</h3><p>Paparan contoh kedudukan komuniti pembelajaran.</p>
-          <div id="ranking-list" class="ranking-list"></div>
-          <small class="muted">Kedudukan sebenar memerlukan rekod XP yang disahkan di server.</small>
-        </article>
-      </div>
-    </section>
+        <section id="page-tutor" class="hidden">
+          <div class="section-title"><h3>✦ AI Tutor</h3><span class="pill">BM / English</span></div>
+          <div class="notice">Tanya soalan sekolah. AI akan cuba menerangkan langkah demi langkah mengikut darjah / tingkatan anda. Semak jawapan dengan buku teks dan guru.</div>
+          <div class="card chat">
+            <div class="messages" id="messages"><div class="bubble ai">Assalamualaikum! Saya NAZRIX AI Tutor. Apa yang anda mahu belajar hari ini?</div></div>
+            <div class="row">
+              <div class="field"><label>Subject</label><select id="tutorSubject"><option>Mathematics</option><option>Science</option><option>Bahasa Melayu</option><option>English</option><option>Sejarah</option><option>Geografi</option><option>Other</option></select></div>
+              <div class="field"><label>Language</label><select id="tutorLanguage"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></div>
+            </div>
+            <div class="chat-input"><textarea id="question" placeholder="Contoh: Terangkan pecahan setara dengan contoh mudah..."></textarea><button class="btn" id="askBtn">Ask AI</button></div>
+            <div class="muted small" id="tutorStatus">AI Tutor memerlukan konfigurasi Supabase Edge Function.</div>
+          </div>
+        </section>
 
-    <section class="account-strip">
-      <div><div class="eyebrow">YOUR ACCOUNT</div><h2 id="welcome">Sediakan ruang pembelajaran anda</h2><p id="profile-summary">Daftar akaun untuk menyediakan profil pelajar atau ibu bapa.</p></div>
-      <button id="profile-open" class="btn btn-outline">Profil saya</button>
-    </section>
-    <footer><span>© 2026 NAZRIX AI LEARNING</span><span>Built for Malaysia • KSSR / KSSM</span></footer>
-  </main>
+        <section id="page-practice" class="hidden">
+          <div class="section-title"><h3>Practice Centre</h3><span class="pill">Starter exercises</span></div>
+          <div class="notice warning">Soalan di bawah ialah contoh demonstrasi MVP, bukan bank soalan rasmi KPM atau pengganti silibus / buku teks.</div>
+          <div class="card">
+            <div class="field"><label>Choose a practice question</label><select id="practiceSelect"><option value="math1">Mathematics · 2 + 3</option><option value="math2">Mathematics · 3 × 4</option><option value="science1">Science · Plants</option></select></div>
+            <div id="practiceQuestion" class="item">Berapakah 2 + 3?</div>
+            <div class="field"><label>Your answer</label><input id="practiceAnswer" placeholder="Type your answer"></div>
+            <button class="btn" id="checkAnswerBtn">Check answer</button>
+            <p id="practiceFeedback" class="muted"></p>
+          </div>
+        </section>
 
-  <dialog id="auth-dialog" class="modal">
-    <form id="auth-form" class="modal-card">
-      <button type="button" class="modal-close" data-close="auth-dialog">×</button>
-      <div class="eyebrow">NAZRIX ACCOUNT</div><h2 id="auth-title">Cipta akaun</h2><p id="auth-intro">Mulakan perjalanan pembelajaran anda.</p>
-      <div id="signup-fields">
-        <label for="full-name">Nama penuh</label><input id="full-name" autocomplete="name" required maxlength="100" placeholder="Nama pelajar / penjaga">
-        <label for="phone">Nombor telefon</label><input id="phone" type="tel" autocomplete="tel" placeholder="Contoh: 0123456789">
-        <label for="account-type">Jenis akaun</label><select id="account-type"><option value="student">Pelajar</option><option value="parent">Ibu bapa / penjaga</option></select>
-        <label for="state">Negeri</label><select id="state"><option value="">Pilih negeri</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Wilayah Persekutuan Kuala Lumpur</option><option>Wilayah Persekutuan Labuan</option><option>Wilayah Persekutuan Putrajaya</option></select>
-        <label for="ppd">PPD</label><input id="ppd" placeholder="Pejabat Pendidikan Daerah">
-        <label for="school-name">Nama sekolah</label><input id="school-name" placeholder="Nama sekolah">
-        <label for="school-level">Tahun / tingkatan</label><select id="school-level"><option value="">Pilih tahap</option><option>Darjah 1</option><option>Darjah 2</option><option>Darjah 3</option><option>Darjah 4</option><option>Darjah 5</option><option>Darjah 6</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option><option>Ibu bapa / penjaga</option></select>
-        <label for="preferred-language">Bahasa pilihan</label><select id="preferred-language"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
-        <label for="guardian-email">Emel ibu bapa / penjaga (untuk akaun pelajar)</label><input id="guardian-email" type="email" placeholder="guardian@email.com">
-        <p class="consent-note">Pendaftaran pelajar bawah 18 tahun memerlukan persetujuan ibu bapa/penjaga. Status persetujuan akan direkodkan sebagai menunggu; pengesahan penjaga sebenar belum dibina. Jangan gunakan akaun ini untuk mengumpul data sebenar kanak-kanak sebelum aliran persetujuan dan perlindungan data dilengkapkan.</p>
-      </div>
-      <label for="email">Emel</label><input id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
-      <label for="password">Kata laluan</label><input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimum 8 aksara">
-      <button id="auth-submit" class="btn btn-primary btn-full" type="submit">Daftar akaun</button>
-      <button id="auth-toggle" class="switch-mode" type="button">Sudah ada akaun? Log masuk</button>
-      <p id="auth-message" class="form-message" aria-live="polite"></p>
-    </form>
-  </dialog>
-
-  <dialog id="profile-dialog" class="modal">
-    <div class="modal-card"><button type="button" class="modal-close" data-close="profile-dialog">×</button><div class="eyebrow">PROFILE</div><h2>Profil akaun</h2><div id="profile-details" class="profile-details">Log masuk untuk melihat profil.</div><button type="button" class="btn btn-outline btn-full" data-close="profile-dialog">Tutup</button></div>
-  </dialog>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="src/app.js"></script>
-</body>
-</html>
+        <section id="page-profile" class="hidden">
+          <div class="section-title"><h3>My learning profile</h3></div>
+          <div class="card">
+            <div class="field"><label>Full name</label><input id="fullName" placeholder="Your name"></div>
+            <div class="row">
+              <div class="field"><label>Role</label><select id="role"><option value="student">Student</option><option value="parent">Parent / Guardian</option><option value="teacher">Teacher</option></select></div>
+              <div class="field"><label>School level</label><select id="schoolLevel"><option value="primary">Primary (Darjah)</option><option value="secondary">Secondary (Tingkatan)</option></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Year / Form</label><select id="schoolYear"></select></div>
+              <div class="field"><label>Learning language</label><select id="profileLanguage"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></div>
+            </div>
+            <div class="field"><label>State</label><select id="state"><option value="">Select state</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option></select></div>
+            <div class="field"><label>School name (optional)</label><input id="schoolName" placeholder="School name"></div>
+            <div class="notice warning">Student accounts for minors should be created or supervised by a parent/guardian. Guardian consent status is managed by the platform administrator in this MVP; no child profile is made publicly searchable.</div>
+            <button class="btn" id="saveProfileBtn">Save profile</button><p id="profileMsg" class="muted small"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+  <div class="footer">© 2026 NAZRIX AI LEARNING · KSSR / KSSM Malaysia · MVP</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cfg = window.NAZRIX_CONFIG || {};
+  const ready = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_URL.includes("YOUR_");
+  const supabase = ready ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+  let currentUser = null, profile = null, xp = 0, attempts = 0;
+  const toast = msg => { $("toast").textContent=msg; $("toast").classList.remove("hidden"); setTimeout(()=>$("toast").classList.add("hidden"),2600); };
+  const msg = (id,text) => $(id).textContent=text;
+  const showAuth = () => { $("authView").classList.remove("hidden"); $("appView").classList.add("hidden"); $("logoutBtn").classList.add("hidden"); };
+  const showApp = () => { $("authView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden"); };
+  function page(name){ document.querySelectorAll("[id^=page-]").forEach(x=>x.classList.add("hidden")); $("page-"+name).classList.remove("hidden"); document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name)); }
+  document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+  document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>page(b.dataset.goto)));
+  function years(){ const primary=$("schoolLevel").value==="primary"; $("schoolYear").innerHTML=Array.from({length:primary?6:5},(_,i)=>`<option value="${i+1}">${primary?"Darjah":"Tingkatan"} ${i+1}</option>`).join(""); }
+  $("schoolLevel").addEventListener("change",years); years();
+  async function loadProfile(){
+    const {data,error}=await supabase.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+    if(error){console.error(error);return}
+    profile=data;
+    if(profile){$("fullName").value=profile.full_name||"";$("role").value=profile.role||"student";$("schoolLevel").value=profile.school_level||"primary";years();$("schoolYear").value=profile.school_year||1;$("profileLanguage").value=profile.preferred_language||"ms";$("state").value=profile.state||"";$("schoolName").value=profile.school_name||"";xp=profile.xp||0;}
+    $("levelMetric").textContent=profile?(profile.school_level==="secondary"?"Tingkatan ":"Darjah ")+(profile.school_year||1):"Set profile";
+    $("xpMetric").textContent=xp;
+    const {count}=await supabase.from("practice_attempts").select("*",{count:"exact",head:true});
+    attempts=count||0;$("attemptMetric").textContent=attempts;
+  }
+  async function authAction(type){
+    if(!supabase){msg("authMsg","Sila isi SUPABASE_URL dan SUPABASE_ANON_KEY dalam config.js dahulu.");return}
+    const email=$("email").value.trim(),password=$("password").value;
+    if(!email||password.length<8){msg("authMsg","Masukkan email yang sah dan password sekurang-kurangnya 8 aksara.");return}
+    msg("authMsg","Please wait...");
+    const result=type==="signup"?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});
+    if(result.error){msg("authMsg",result.error.message);return}
+    if(type==="signup"&&!result.data.session){msg("authMsg","Pendaftaran diterima. Sila semak email untuk pengesahan, kemudian log in.");return}
+    currentUser=result.data.user; await loadProfile(); showApp(); page("home");
+  }
+  $("signInBtn").onclick=()=>authAction("signin"); $("signUpBtn").onclick=()=>authAction("signup");
+  $("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;profile=null;showAuth()};
+  $("saveProfileBtn").onclick=async()=>{
+    if(!supabase||!currentUser)return;
+    const role=$("role").value, schoolLevel=$("schoolLevel").value, schoolYear=Number($("schoolYear").value);
+    const payload={id:currentUser.id,full_name:$("fullName").value.trim(),role,school_level:schoolLevel,school_year:schoolYear,preferred_language:$("profileLanguage").value,state:$("state").value||null,school_name:$("schoolName").value.trim()||null};
+    const {error}=await supabase.from("profiles").upsert(payload);
+    msg("profileMsg",error?error.message:"Profile saved."); if(!error){profile={...profile,...payload};$("levelMetric").textContent=(schoolLevel==="primary"?"Darjah ":"Tingkatan ")+schoolYear;}
+  };
+  async function askAI(){
+    const q=$("question").value.trim();if(!q)return;
+    if(!supabase){toast("Configure Supabase first.");return}
+    if(!currentUser){toast("Please log in.");return}
+    addBubble(q,"user");$("question").value="";$("askBtn").disabled=true;msg("tutorStatus","AI sedang menyediakan penerangan...");
+    try{
+      const {data,error}=await supabase.functions.invoke("ai-tutor",{body:{question:q,subject:$("tutorSubject").value,language:$("tutorLanguage").value}});
+      if(error)throw error;
+      addBubble(data.answer||"Maaf, tiada jawapan diterima.","ai");
+      msg("tutorStatus","Semak jawapan dengan bahan pembelajaran rasmi dan guru anda.");
+    }catch(e){addBubble("AI Tutor belum tersedia: "+(e.message||"Ralat konfigurasi."),"ai");msg("tutorStatus","Semak Edge Function dan konfigurasi AI API.");}
+    finally{$("askBtn").disabled=false}
+  }
+  function addBubble(text,who){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;}
+  $("askBtn").onclick=askAI;$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askAI()}});
+  const qs={math1:{q:"Berapakah 2 + 3?",a:["5"]},math2:{q:"Berapakah 3 × 4?",a:["12"]},science1:{q:"Bahagian tumbuhan yang menyerap air daripada tanah ialah?",a:["akar","roots"]}};
+  $("practiceSelect").onchange=()=>{$("practiceQuestion").textContent=qs[$("practiceSelect").value].q;$("practiceFeedback").textContent="";$("practiceAnswer").value="";};
+  $("checkAnswerBtn").onclick=async()=>{
+    const key=$("practiceSelect").value,answer=$("practiceAnswer").value.trim().toLowerCase();
+    const correct=qs[key].a.includes(answer);msg("practiceFeedback",correct?"Bagus! Jawapan anda betul.":"Cuba lagi. Fikirkan konsep yang dipelajari.");
+    if(correct&&supabase&&currentUser){
+      await supabase.from("practice_attempts").insert({user_id:currentUser.id,subject:key.startsWith("math")?"Mathematics":"Science",question_text:qs[key].q,answer_text:answer,is_correct:true});
+      await supabase.from("profiles").update({xp:(profile?.xp||0)+10}).eq("id",currentUser.id);xp+=10;$("xpMetric").textContent=xp;
+    }
+  };
+  if(supabase){supabase.auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await loadProfile();showApp()}else showAuth()});}
+  else showAuth();
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(console.warn);
+})();
+</script>
+</body></html>

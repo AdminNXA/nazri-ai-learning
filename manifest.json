@@ -1,0 +1,16 @@
+{
+  "app": "NAZRIX AI LEARNING",
+  "package_version": "1.0.0-prototype",
+  "levels": 11,
+  "target_questions_per_subject_per_level": 500,
+  "included_question_records": 10,
+  "included_subjects": [
+    "Mathematics"
+  ],
+  "status": "prototype; question bank incomplete; demo questions are drafts",
+  "languages": [
+    "Bahasa Melayu",
+    "English"
+  ],
+  "production_ready": false
+}

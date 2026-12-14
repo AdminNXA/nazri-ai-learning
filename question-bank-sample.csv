@@ -1,0 +1,11 @@
+﻿subject,level,topic,language,question,option_a,option_b,option_c,option_d,correct_option_zero_based,explanation,validation_status
+Mathematics,1,Numbers,en,Which number comes after 8?,7,9,10,6,1,9 comes immediately after 8.,draft
+Mathematics,1,Addition,en,What is 3 + 4?,6,7,8,9,1,3 + 4 = 7.,draft
+Mathematics,1,Shapes,en,How many sides does a triangle have?,2,3,4,5,1,A triangle has three sides.,draft
+Mathematics,1,Subtraction,en,What is 9 − 2?,6,7,8,9,1,9 − 2 = 7.,draft
+Mathematics,1,Numbers,en,Which is the smallest number?,5,2,8,6,1,2 is the smallest number.,draft
+Mathematics,1,Addition,en,What is 5 + 5?,8,9,10,11,2,5 + 5 = 10.,draft
+Mathematics,1,Patterns,en,"Complete the pattern: 2, 4, 6, __",7,8,9,10,1,The pattern increases by 2.,draft
+Mathematics,1,Measurement,en,Which unit is suitable to measure a pencil?,Kilometre,Centimetre,Litre,Kilogram,1,A pencil is measured in centimetres.,draft
+Mathematics,1,Numbers,en,How many tens are there in 30?,1,2,3,4,2,30 contains three tens.,draft
+Mathematics,1,Time,en,How many minutes are in one hour?,30,45,60,100,2,One hour has 60 minutes.,draft

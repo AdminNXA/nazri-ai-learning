@@ -1,79 +1,143 @@
--- NAZRIX AI LEARNING MVP schema
--- Run in Supabase SQL Editor. Enable email confirmation in Auth settings for production.
+-- NAZRIX AI LEARNING: initial production-oriented schema foundation
+-- Apply to a NEW test Supabase project first. Do not run blindly on a live database.
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
-  full_name text,
+  full_name text not null,
+  email text,
+  phone text,
   role text not null default 'student' check (role in ('student','parent','teacher','admin')),
-  school_level text check (school_level in ('primary','secondary')),
-  school_year int check (school_year between 1 and 6),
-  preferred_language text not null default 'ms' check (preferred_language in ('ms','en')),
   state text,
   school_name text,
-  xp int not null default 0 check (xp >= 0),
-  guardian_user_id uuid references public.profiles(id) on delete set null,
-  guardian_consent_status text not null default 'pending' check (guardian_consent_status in ('pending','approved','rejected','not_required')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  current_level int check (current_level between 1 and 11),
+  display_name text,
+  created_at timestamptz not null default now()
 );
 
-create table if not exists public.practice_attempts (
+create table if not exists public.subjects (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.profiles(id) on delete cascade,
-  subject text not null,
+  code text unique not null,
+  name text not null,
+  active boolean not null default true
+);
+
+create table if not exists public.levels (
+  level_no int primary key check (level_no between 1 and 11),
+  school_stage text not null check (school_stage in ('KSSR','KSSM')),
+  school_year text not null
+);
+
+create table if not exists public.questions (
+  id uuid primary key default gen_random_uuid(),
+  subject_id uuid not null references public.subjects(id),
+  level_no int not null references public.levels(level_no),
+  topic text not null,
+  module text,
+  language text not null check (language in ('ms','en','bilingual')),
   question_text text not null,
-  answer_text text,
-  is_correct boolean not null default false,
+  options jsonb not null,
+  explanation text,
+  difficulty text not null default 'medium' check (difficulty in ('easy','medium','hard')),
+  source_note text,
+  validation_status text not null default 'draft' check (validation_status in ('draft','reviewed','approved','rejected')),
+  published boolean not null default false,
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.ai_usage (
+-- Correct answers are separated from student-readable question rows.
+create table if not exists public.question_answer_keys (
+  question_id uuid primary key references public.questions(id) on delete cascade,
+  correct_option int not null check (correct_option between 0 and 9),
+  answer_explanation_private text
+);
+
+create table if not exists public.attempts (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.profiles(id) on delete cascade,
-  feature text not null default 'tutor',
-  created_at timestamptz not null default now()
+  learner_id uuid not null references public.profiles(id) on delete cascade,
+  subject_id uuid not null references public.subjects(id),
+  level_no int not null references public.levels(level_no),
+  score int not null check (score between 0 and 20),
+  total int not null default 20 check (total = 20),
+  passed boolean not null,
+  completed_at timestamptz not null default now()
 );
 
-create index if not exists practice_attempts_user_created_idx on public.practice_attempts(user_id, created_at desc);
-create index if not exists ai_usage_user_created_idx on public.ai_usage(user_id, created_at desc);
+create table if not exists public.attempt_items (
+  attempt_id uuid not null references public.attempts(id) on delete cascade,
+  question_id uuid not null references public.questions(id),
+  selected_option int,
+  is_correct boolean not null,
+  primary key (attempt_id, question_id)
+);
+
+create table if not exists public.progress (
+  learner_id uuid not null references public.profiles(id) on delete cascade,
+  subject_id uuid not null references public.subjects(id),
+  unlocked_level int not null default 1 check (unlocked_level between 1 and 11),
+  updated_at timestamptz not null default now(),
+  primary key (learner_id, subject_id)
+);
+
+create table if not exists public.parent_child_links (
+  id uuid primary key default gen_random_uuid(),
+  parent_id uuid not null references public.profiles(id) on delete cascade,
+  child_id uuid not null references public.profiles(id) on delete cascade,
+  verification_status text not null default 'pending' check (verification_status in ('pending','verified','rejected')),
+  created_at timestamptz not null default now(),
+  unique(parent_id, child_id),
+  check (parent_id <> child_id)
+);
+
+create table if not exists public.teacher_class_members (
+  teacher_id uuid not null references public.profiles(id) on delete cascade,
+  learner_id uuid not null references public.profiles(id) on delete cascade,
+  class_label text,
+  primary key (teacher_id, learner_id)
+);
+
+create table if not exists public.leaderboard_scores (
+  learner_id uuid not null references public.profiles(id) on delete cascade,
+  period_type text not null check (period_type in ('daily','weekly','monthly','yearly')),
+  period_start date not null,
+  points int not null default 0,
+  primary key (learner_id, period_type, period_start)
+);
 
 alter table public.profiles enable row level security;
-alter table public.practice_attempts enable row level security;
-alter table public.ai_usage enable row level security;
+alter table public.subjects enable row level security;
+alter table public.levels enable row level security;
+alter table public.questions enable row level security;
+alter table public.question_answer_keys enable row level security;
+alter table public.attempts enable row level security;
+alter table public.attempt_items enable row level security;
+alter table public.progress enable row level security;
+alter table public.parent_child_links enable row level security;
+alter table public.teacher_class_members enable row level security;
+alter table public.leaderboard_scores enable row level security;
 
--- Users can read/update their own profile. Admin role must be assigned securely by a trusted operator.
-create policy "profiles_select_own" on public.profiles for select to authenticated using (auth.uid() = id);
-create policy "profiles_insert_own" on public.profiles for insert to authenticated with check (auth.uid() = id and role <> 'admin');
-create policy "profiles_update_own" on public.profiles for update to authenticated using (auth.uid() = id) with check (auth.uid() = id and role <> 'admin');
+-- Baseline policies. Additional parent/teacher/admin policies and RPCs are required before production.
+create policy "profiles self read" on public.profiles for select to authenticated using (id = auth.uid());
+create policy "profiles self update" on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+create policy "subjects readable" on public.subjects for select to authenticated using (active = true);
+create policy "levels readable" on public.levels for select to authenticated using (true);
+create policy "published questions safe fields" on public.questions for select to authenticated using (published = true and validation_status = 'approved');
+create policy "attempts self read" on public.attempts for select to authenticated using (learner_id = auth.uid());
+create policy "progress self read" on public.progress for select to authenticated using (learner_id = auth.uid());
+create policy "parent links self read" on public.parent_child_links for select to authenticated using (parent_id = auth.uid() or child_id = auth.uid());
+create policy "teacher assignments self read" on public.teacher_class_members for select to authenticated using (teacher_id = auth.uid());
+create policy "leaderboard readable" on public.leaderboard_scores for select to authenticated using (true);
 
-create policy "attempts_select_own" on public.practice_attempts for select to authenticated using (auth.uid() = user_id);
-create policy "attempts_insert_own" on public.practice_attempts for insert to authenticated with check (auth.uid() = user_id);
-create policy "usage_select_own" on public.ai_usage for select to authenticated using (auth.uid() = user_id);
-create policy "usage_insert_own" on public.ai_usage for insert to authenticated with check (auth.uid() = user_id);
+-- Deliberately no client policies on answer keys, attempt inserts, question publishing,
+-- role changes or score writes. Add secure server-side RPC/Edge Functions and policies.
+insert into public.levels(level_no,school_stage,school_year) values
+(1,'KSSR','Darjah 1'),(2,'KSSR','Darjah 2'),(3,'KSSR','Darjah 3'),
+(4,'KSSR','Darjah 4'),(5,'KSSR','Darjah 5'),(6,'KSSR','Darjah 6'),
+(7,'KSSM','Tingkatan 1'),(8,'KSSM','Tingkatan 2'),(9,'KSSM','Tingkatan 3'),
+(10,'KSSM','Tingkatan 4'),(11,'KSSM','Tingkatan 5')
+on conflict(level_no) do nothing;
 
--- Create a profile row after signup. New minor accounts remain pending until guardian verification workflow is implemented.
-create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path = public
-as $$
-begin
-  insert into public.profiles (id, role, guardian_consent_status)
-  values (new.id, 'student', 'pending')
-  on conflict (id) do nothing;
-  return new;
-end;
-$$;
-
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created after insert on auth.users
-for each row execute procedure public.handle_new_user();
-
-create or replace function public.set_updated_at()
-returns trigger language plpgsql as $$
-begin new.updated_at = now(); return new; end; $$;
-drop trigger if exists profiles_updated_at on public.profiles;
-create trigger profiles_updated_at before update on public.profiles
-for each row execute procedure public.set_updated_at();
-
--- IMPORTANT: This starter schema is not yet a complete parent/child consent or school tenancy model.
--- Do not onboard real minors or institutional customers until those workflows and policies are implemented and security-reviewed.
+insert into public.subjects(code,name) values
+('MAT','Mathematics'),('BM','Bahasa Melayu'),('ENG','English'),('SCI','Science'),
+('SEJ','Sejarah'),('PI','Pendidikan Islam'),('PM','Pendidikan Moral')
+on conflict(code) do nothing;
